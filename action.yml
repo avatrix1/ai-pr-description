@@ -1,0 +1,28 @@
+name: 'AI PR Description Generator'
+description: 'Automatically generate detailed PR descriptions from diffs using Claude AI.'
+author: 'Avatrix LLC'
+
+branding:
+  icon: 'file-text'
+  color: 'blue'
+
+inputs:
+  anthropic_api_key:
+    description: 'Your Anthropic API key. Required for private repos. Public repos use a shared key with rate limiting.'
+    required: false
+  github_token:
+    description: 'GitHub token for updating the PR description. Defaults to the automatic GITHUB_TOKEN.'
+    required: false
+    default: ${{ github.token }}
+  model:
+    description: 'Claude model to use.'
+    required: false
+    default: 'claude-sonnet-4-20250514'
+  max_diff_size:
+    description: 'Maximum diff size in characters to send to Claude.'
+    required: false
+    default: '50000'
+
+runs:
+  using: 'node20'
+  main: 'index.js'
